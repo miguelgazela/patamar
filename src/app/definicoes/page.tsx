@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
@@ -7,6 +6,7 @@ import { hojeEmLisboa } from "@/lib/datas";
 import { formatarIban } from "@/lib/iban";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { FormDefinicoes } from "./formulario";
+import { ShellAdmin } from "../shell-admin";
 
 export const metadata = { title: "Definições · Patamar" };
 
@@ -28,9 +28,9 @@ async function Conteudo() {
   if (error) throw error;
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-4 px-4 py-6">
+    <ShellAdmin condominioId={papel.condominioId} pessoaId={papel.pessoaId}>
+    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-4 px-4 pt-4 pb-8 md:px-8">
       <header>
-        <Link href="/" className="inline-flex min-h-11 items-center text-sm text-brand underline">← Início</Link>
         <h1 className="font-display text-2xl font-semibold">Definições</h1>
       </header>
       <FormDefinicoes
@@ -47,5 +47,6 @@ async function Conteudo() {
         }}
       />
     </main>
+    </ShellAdmin>
   );
 }

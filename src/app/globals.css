@@ -11,6 +11,13 @@
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-brand-soft: var(--brand-soft);
+  --color-blue-100: var(--blue-100);
+  --color-blue-200: var(--blue-200);
+  --color-blue-600: var(--blue-600);
+  --color-blue-700: var(--blue-700);
+  --color-line-strong: var(--line-strong);
+  --color-info-bg: var(--info-bg);
+  --color-info-ink: var(--info-ink);
   --color-on-brand: var(--on-brand);
   --color-ok: var(--ok);
   --color-ok-bg: var(--ok-bg);
@@ -32,6 +39,11 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: var(--lh-body);
+}
+
+/* Telemóvel: a navegação inferior é fixa; reserva espaço para não tapar o rodapé. */
+@media (width < 48rem) {
+  body:has([data-nav-admin]) { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); }
 }
 
 /* Foco visível para navegação por teclado. */

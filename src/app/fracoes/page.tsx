@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
@@ -8,6 +7,7 @@ import { hojeEmLisboa } from "@/lib/datas";
 import { estadoPermilagem, ROTULOS_TIPO, type TipoFracao } from "@/lib/fracoes";
 import { removerAnexoAction, removerFracaoAction } from "./actions";
 import { FormFracao, NovoAnexo, Remover } from "./formularios";
+import { ShellAdmin } from "../shell-admin";
 
 export const metadata = { title: "Frações · Patamar" };
 
@@ -28,9 +28,9 @@ async function Conteudo() {
   const fmt = (n: number) => n.toLocaleString("pt-PT", { maximumFractionDigits: 3 });
 
   return (
-    <main className="mx-auto flex w-full max-w-[var(--content-max)] flex-1 flex-col gap-4 px-4 py-6">
+    <ShellAdmin condominioId={papel.condominioId} pessoaId={papel.pessoaId}>
+    <main className="mx-auto flex w-full max-w-[var(--content-max)] flex-1 flex-col gap-4 px-4 pt-4 pb-8 md:px-8">
       <header>
-        <Link href="/" className="inline-flex min-h-11 items-center text-sm text-brand underline">← Início</Link>
         <h1 className="font-display text-2xl font-semibold">Frações</h1>
       </header>
 
@@ -87,5 +87,6 @@ async function Conteudo() {
         <div className="mt-2"><FormFracao /></div>
       </details>
     </main>
+    </ShellAdmin>
   );
 }

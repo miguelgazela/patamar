@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
@@ -10,6 +9,7 @@ import { Remover } from "../fracoes/formularios";
 import { removerPessoaAction } from "./actions-pessoas";
 import { Convidar } from "./formulario";
 import { FormPessoa } from "./formulario-pessoa";
+import { ShellAdmin } from "../shell-admin";
 
 export const metadata = { title: "Condóminos · Patamar" };
 
@@ -36,9 +36,9 @@ async function Conteudo() {
   const opcoes = fracoes.map((f) => ({ id: f.id, identificacao: f.identificacao }));
 
   return (
-    <main className="mx-auto flex w-full max-w-[var(--content-max)] flex-1 flex-col gap-4 px-4 py-6">
+    <ShellAdmin condominioId={papel.condominioId} pessoaId={papel.pessoaId}>
+    <main className="mx-auto flex w-full max-w-[var(--content-max)] flex-1 flex-col gap-4 px-4 pt-4 pb-8 md:px-8">
       <header>
-        <Link href="/" className="inline-flex min-h-11 items-center text-sm text-brand underline">← Início</Link>
         <h1 className="font-display text-2xl font-semibold">Condóminos</h1>
         <p className="text-sm text-muted">Convide cada condómino para ver o seu saldo e as contas do prédio. Entra com o email, por código, sem palavra-passe.</p>
       </header>
@@ -74,5 +74,6 @@ async function Conteudo() {
         <div className="mt-2"><FormPessoa fracoes={opcoes} /></div>
       </details>
     </main>
+    </ShellAdmin>
   );
 }

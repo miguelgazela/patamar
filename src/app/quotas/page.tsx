@@ -7,6 +7,7 @@ import { quotasDoMes } from "@/lib/dados-quotas";
 import { formatarData, hojeEmLisboa, nomeDoMes, primeiroDoMes, somarMeses } from "@/lib/datas";
 import { formatarEuros } from "@/lib/money";
 import { GerarQuotas, RegistarPagamento } from "./formularios";
+import { ShellAdmin } from "../shell-admin";
 
 export const metadata = { title: "Quotas · Patamar" };
 
@@ -37,9 +38,9 @@ async function Conteudo({ searchParams }: { searchParams: Promise<{ mes?: string
   const pagas = d.linhas.filter((l) => l.estado === "paga").length;
 
   return (
-    <main className="mx-auto flex w-full max-w-[var(--content-max)] flex-1 flex-col gap-4 px-4 py-6">
+    <ShellAdmin condominioId={papel.condominioId} pessoaId={papel.pessoaId}>
+    <main className="mx-auto flex w-full max-w-[var(--content-max)] flex-1 flex-col gap-4 px-4 pt-4 pb-8 md:px-8">
       <header>
-        <Link href="/" className="inline-flex min-h-11 items-center text-sm text-brand underline">← Início</Link>
         <h1 className="font-display text-2xl font-semibold">Quotas</h1>
       </header>
 
@@ -101,5 +102,6 @@ async function Conteudo({ searchParams }: { searchParams: Promise<{ mes?: string
         </>
       )}
     </main>
+    </ShellAdmin>
   );
 }

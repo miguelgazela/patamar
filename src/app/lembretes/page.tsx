@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
@@ -9,6 +8,7 @@ import { carregarContexto } from "@/lib/lembretes-envio";
 import { formatarEuros } from "@/lib/money";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { ConfigLembretes, ListaLembretes, type CandidatoVista } from "./formularios";
+import { ShellAdmin } from "../shell-admin";
 
 export const metadata = { title: "Lembretes · Patamar" };
 
@@ -49,9 +49,9 @@ async function Conteudo() {
   }));
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-4 py-6">
+    <ShellAdmin condominioId={papel.condominioId} pessoaId={papel.pessoaId}>
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-4 pt-4 pb-8 md:px-8">
       <header>
-        <Link href="/" className="inline-flex min-h-11 items-center text-sm text-brand underline">← Início</Link>
         <h1 className="font-display text-2xl font-semibold">Lembretes de atraso</h1>
         <p className="text-sm text-muted">Email em nome do condomínio a quem tem quotas em atraso. As respostas chegam ao administrador.</p>
       </header>
@@ -88,5 +88,6 @@ async function Conteudo() {
         )}
       </section>
     </main>
+    </ShellAdmin>
   );
 }

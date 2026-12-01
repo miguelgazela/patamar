@@ -7,6 +7,7 @@ import { hojeEmLisboa } from "@/lib/datas";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { eliminarCondominioAction, eliminarMinhaContaAction } from "./actions";
 import { EliminarConta } from "./formularios";
+import { ShellAdmin } from "../shell-admin";
 
 export const metadata = { title: "Privacidade e dados · Patamar" };
 
@@ -25,10 +26,10 @@ async function Conteudo() {
   const supabase = await criarClienteServidor();
   const { data: cond } = await supabase.from("condominios").select("nome").eq("id", papel.condominioId).single();
 
-  return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-4 px-4 py-6">
+  const conteudo = (
+    <main className={`mx-auto flex w-full max-w-lg flex-1 flex-col gap-4 px-4 ${papel.tipo === "administrador" ? "pt-4 pb-8 md:px-8" : "py-6"}`}>
       <header>
-        <Link href="/" className="inline-flex min-h-11 items-center text-sm text-brand underline">← Início</Link>
+        {papel.tipo === "condomino" && <Link href="/" className="inline-flex min-h-11 items-center text-sm text-brand underline">← Início</Link>}
         <h1 className="font-display text-2xl font-semibold">Privacidade e dados</h1>
         <p className="text-sm text-muted">Veja a <Link href="/privacidade" className="text-brand underline">Política de privacidade</Link> e os <Link href="/termos" className="text-brand underline">Termos</Link>.</p>
       </header>
@@ -62,4 +63,5 @@ async function Conteudo() {
       )}
     </main>
   );
+  return papel.tipo === "administrador" ? <ShellAdmin condominioId={papel.condominioId} pessoaId={papel.pessoaId}>{conteudo}</ShellAdmin> : conteudo;
 }

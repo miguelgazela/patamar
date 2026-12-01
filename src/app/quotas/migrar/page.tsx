@@ -6,6 +6,7 @@ import { papelDoUtilizador } from "@/lib/dados";
 import { hojeEmLisboa } from "@/lib/datas";
 import { fracoesComPropriedade } from "@/lib/dados-migracao";
 import { FormularioMigracao } from "./formulario";
+import { ShellAdmin } from "../../shell-admin";
 
 export const metadata = { title: "Migrar do Excel · Patamar" };
 
@@ -25,7 +26,8 @@ async function Conteudo() {
   const fracoes = await fracoesComPropriedade(papel.condominioId);
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-4 py-6">
+    <ShellAdmin condominioId={papel.condominioId} pessoaId={papel.pessoaId}>
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-4 pt-4 pb-8 md:px-8">
       <header>
         <Link href="/quotas" className="inline-flex min-h-11 items-center text-sm text-brand underline">← Quotas</Link>
         <h1 className="font-display text-2xl font-semibold">Migrar do Excel</h1>
@@ -38,5 +40,6 @@ async function Conteudo() {
       </p>
       <FormularioMigracao fracoes={fracoes} deInicial={`${hoje.slice(0, 4)}-01`} ateInicial={hoje.slice(0, 7)} />
     </main>
+    </ShellAdmin>
   );
 }

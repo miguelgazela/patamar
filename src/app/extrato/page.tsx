@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
@@ -6,6 +5,7 @@ import { papelDoUtilizador } from "@/lib/dados";
 import { dadosDoExtrato } from "@/lib/dados-extrato";
 import { hojeEmLisboa } from "@/lib/datas";
 import { Importador } from "./importador";
+import { ShellAdmin } from "../shell-admin";
 
 export const metadata = { title: "Extrato · Patamar" };
 
@@ -24,13 +24,14 @@ async function Conteudo() {
   const d = await dadosDoExtrato(papel.condominioId);
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-4 py-6">
+    <ShellAdmin condominioId={papel.condominioId} pessoaId={papel.pessoaId}>
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-4 pt-4 pb-8 md:px-8">
       <header>
-        <Link href="/" className="inline-flex min-h-11 items-center text-sm text-brand underline">← Início</Link>
         <h1 className="font-display text-2xl font-semibold">Importar extrato</h1>
         <p className="text-sm text-muted">Carregue o extrato do banco. Sugerimos a que fração e quota corresponde cada transferência, e confirma antes de registar.</p>
       </header>
       <Importador fracoes={d.fracoes} historico={d.historico} chavesExistentes={d.chavesExistentes} mapeamentoGuardado={d.mapeamento} />
     </main>
+    </ShellAdmin>
   );
 }

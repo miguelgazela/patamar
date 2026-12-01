@@ -28,8 +28,11 @@ export async function papelDoUtilizador(hoje: Data): Promise<Papel> {
 }
 
 export interface ResumoAdmin {
-  condominio: { nome: string; morada: string };
+  condominio: { nome: string; morada: string; nif: string | null; iban: string | null; valor_quota_cent: number; fundo_reserva_pct: number };
   mes: Data;
+  fracoesTotal: number;
+  /** Pessoas além do administrador (proprietários registados). */
+  condominosTotal: number;
   contas: ReturnType<typeof contasDoPredio>;
   mesAtual: { emitidoCent: number; pagoCent: number; fracoesPagas: number; fracoesTotal: number };
   atrasos: {
@@ -48,15 +51,16 @@ export async function resumoDoAdmin(condominioId: string, hoje: Data): Promise<R
   const supabase = await criarClienteServidor();
   const mes = primeiroDoMes(hoje);
 
-  const [cond, fracoes, quotas, pq, despesas, props] = await Promise.all([
-    supabase.from("condominios").select("nome, morada").eq("id", condominioId).single(),
+  const [cond, fracoes, quotas, pq, despesas, props, pessoas] = await Promise.all([
+    supabase.from("condominios").select("nome, morada, nif, iban, valor_quota_cent, fundo_reserva_pct").eq("id", condominioId).single(),
     supabase.from("fracoes").select("id, identificacao").eq("condominio_id", condominioId).order("identificacao"),
     lerTodas(() => supabase.from("quotas").select("id, fracao_id, mes, valor_cent, fundo_reserva_cent, data_limite, estado").eq("condominio_id", condominioId).order("id")),
     lerTodas(() => supabase.from("pagamento_quotas").select("quota_id, valor_cent").eq("condominio_id", condominioId).order("pagamento_id").order("quota_id")),
     lerTodas(() => supabase.from("despesas").select("id, data, valor_cent, categoria, fornecedor, paga_pelo_fundo").eq("condominio_id", condominioId).order("data", { ascending: false }).order("id")),
     supabase.from("propriedades").select("fracao_id, pessoas(nome)").eq("condominio_id", condominioId),
+    supabase.from("pessoas").select("id", { count: "exact", head: true }).eq("condominio_id", condominioId),
   ]);
-  for (const r of [cond, fracoes, quotas, pq, despesas, props]) if (r.error) throw r.error;
+  for (const r of [cond, fracoes, quotas, pq, despesas, props, pessoas]) if (r.error) throw r.error;
 
   const todas: (QuotaSaldo & { fracaoId: string })[] = quotas.data!.map((q) => ({
     id: q.id,
@@ -103,6 +107,8 @@ export async function resumoDoAdmin(condominioId: string, hoje: Data): Promise<R
   return {
     condominio: cond.data!,
     mes,
+    fracoesTotal: fracoes.data!.length,
+    condominosTotal: Math.max(0, (pessoas.count ?? 1) - 1),
     contas,
     mesAtual: {
       emitidoCent: doMes.reduce((a, q) => a + q.valorCent, 0),
